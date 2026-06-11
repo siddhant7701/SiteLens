@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --border: #e6eaf1;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+.dark {
+  --bg: #0a0e17;
+  --panel: #111726;
+  --border: #1e2940;
+  --text: #e8edf6;
+  --muted: #8a98b0;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .panel-soft {
+    background: color-mix(in srgb, var(--panel) 70%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .muted { color: var(--muted); }
+  .hover-row:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
+  .glass {
+    background: color-mix(in srgb, var(--panel) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(50,123,255,0.10), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(124,58,237,0.10), transparent 40%);
+}
